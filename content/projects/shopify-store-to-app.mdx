@@ -31,13 +31,54 @@ demo:
     - label: Regular customer
       email: omar.shopper@example.com
       password: Shopper123!
+steps:
+  - title: Connect your store
+    text: You install Shopify's free Headless channel and share the app's access with me. Nothing in your store changes, and you keep managing products, prices, stock and orders in Shopify as you do today.
+    inDemo: "a mock copy of the store runs in the app itself, so every screen could be built before connecting a live store."
+  - title: Match your brand
+    text: Your colours, fonts and logo are taken from your current website, so the app looks like your store from the first screen.
+    inDemo: the colours and type follow the original store's website theme, with its name and logo removed.
+  - title: Map your catalog
+    text: Your menu becomes the app's categories, and your collections, filters, search, discount codes and promotions carry over.
+    inDemo: 28 products in 13 collections, with size, colour and price filters, and a 30% code (FRIDAY).
+  - title: Build and test every screen
+    text: Home, search, product pages, cart, checkout, orders and account are built and tested against a copy of your catalog, so your live store is never at risk.
+    inDemo: that's this stage. Every screen in the live demo below is built and working.
+  - title: Review it on your phone
+    text: You try the app on your own phone before release, through TestFlight on iPhone and internal testing on Android, and ask for changes.
+    inDemo: the live demo below is the same app, running in your browser.
+  - title: Go live with your store
+    text: The copy is swapped for your live Shopify data, checkout runs on Shopify's own secure checkout inside the app, and services such as reviews, loyalty and push notifications are connected.
+  - title: Publish to the App Store and Google Play
+    text: I prepare the builds, store listings and screenshots and submit them under your own Apple and Google developer accounts, so the apps belong to you.
+  - title: Grow after launch
+    text: Updates, new features, and push notifications for new arrivals, sales and order updates, sent to customers who opted in.
+faq:
+  - q: Do I need to change anything in my Shopify store?
+    a: No. You install Shopify's free Headless channel, which gives the app access to your catalog and lets you choose which products appear in it. Products, prices, discounts and orders stay managed in your Shopify admin.
+  - q: Do products, prices and stock update in the app automatically?
+    a: Yes. The app reads them live from Shopify, so a price change or a sold-out size shows in the app as soon as it does on your website. There is no second catalog to keep up to date.
+  - q: Where do payments happen? Is checkout secure?
+    a: Checkout is Shopify's own checkout, opened inside the app with Shopify Checkout Kit. Shopify processes the payment, applies taxes and creates the order, with the payment methods you already offer. Card details never pass through the app.
+  - q: Can customers use the same account as on my website?
+    a: Yes. The app uses Shopify customer accounts, so customers sign in with the same email and see the same orders and addresses as on your website.
+  - q: Do I need a particular Shopify plan?
+    a: The app works with the regular Shopify plans that include the Headless channel. At the time of writing the Headless channel isn't offered on the Starter plan. Checkout works for every merchant; customising the checkout's look beyond Shopify's standard branding needs Shopify Plus.
+  - q: Will my other apps (reviews, loyalty, search, wishlist) work in the app?
+    a: Anything that runs in Shopify's checkout keeps working on its own. Apps that show things on your website pages, such as reviews, loyalty points or a wishlist, are connected one by one through their own APIs.
+  - q: Can I send push notifications?
+    a: Yes. Customers choose what they want to hear about (new arrivals, sales, order updates, back-in-stock), and notifications are sent with Firebase. Order updates are triggered by your Shopify orders.
+  - q: Whose accounts are the apps published under, and what do Apple and Google charge?
+    a: Your own, so you own the listings and the customer relationship. Apple charges 99 USD per year for its developer program and Google Play charges a one-time 25 USD registration fee.
+  - q: Is the demo on this page connected to a real store?
+    a: No. It runs on a mock copy of products from a public online store, with no real orders or payments, and it isn't affiliated with that brand. The demo starts fresh each time you open it.
 ---
 
 ## The idea
 
 Many Shopify brands have a strong website but no app. This project turns a Shopify store into a native iOS and Android app with the same catalog, prices, promotions and checkout, so the brand doesn't have to run a second store.
 
-The demo above runs on a mock copy of a real fashion store's public catalog, so every screen shows real products, sizes and prices.
+The demo at the bottom of the page runs on a mock copy of a real fashion store's public catalog, so every screen shows real products, sizes and prices.
 
 ## What I built
 
