@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { site } from "@/lib/site";
 
 export const metadata = { title: "Page not found" };
 
@@ -13,7 +14,7 @@ export default function NotFound() {
       <p>The link may be old or mistyped. The projects are one click away.</p>
       <div className="row">
         <Link className="btn btn-primary" href="/#projects">See projects</Link>
-        <Link className="btn btn-ghost" href="/#contact">Contact me</Link>
+        <a className="btn btn-ghost" href={site.upwork} target="_blank" rel="noopener noreferrer">Contact me on Upwork</a>
       </div>
     </header>
   );

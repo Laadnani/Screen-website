@@ -12,7 +12,7 @@ export function Nav() {
         <div className="links">
           <Link href="/#projects">Projects</Link>
           <Link className="hide-sm" href="/#about">About</Link>
-          <Link href="/#contact">Contact</Link>
+          <a href={site.upwork} target="_blank" rel="noopener noreferrer">Contact</a>
         </div>
       </div>
     </nav>

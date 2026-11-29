@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { Step } from "@/lib/projects";
+import { site } from "@/lib/site";
 
 /**
  * Sticky vertical stepper. It follows the visitor's scroll through the step
@@ -64,7 +65,7 @@ export function Stepper({ steps }: { steps: Step[] }) {
           );
         })}
       </ol>
-      <a className="stepper-help" href="/#contact">
+      <a className="stepper-help" href={site.upwork} target="_blank" rel="noopener noreferrer">
         <span className="q" aria-hidden="true">?</span>
         <span>
           <span className="muted">Have a question?</span>

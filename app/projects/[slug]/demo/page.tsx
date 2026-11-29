@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getProject, getProjects } from "@/lib/projects";
 import { AppDemo } from "@/components/AppDemo";
+import { site } from "@/lib/site";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -36,7 +37,7 @@ export default async function DemoPage({ params }: Params) {
       <AppDemo demo={p.demo} title={p.title} autoStart showFullScreen={false} />
       <div className="next">
         <Link className="back" style={{ margin: 0 }} href={`/projects/${p.slug}/`}>← Back to the project</Link>
-        <Link className="back" style={{ margin: 0 }} href="/#contact">Contact me →</Link>
+        <a className="back" style={{ margin: 0 }} href={site.upwork} target="_blank" rel="noopener noreferrer">Contact me on Upwork ↗</a>
       </div>
     </>
   );

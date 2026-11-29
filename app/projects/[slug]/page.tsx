@@ -59,7 +59,7 @@ export default async function ProjectPage({ params }: Params) {
           {p.links?.playStore && <a className="btn btn-ghost" href={p.links.playStore}>Google Play</a>}
           {p.links?.repo && <a className={p.links?.live ? "btn btn-ghost" : "btn btn-primary"} href={p.links.repo}>View code on GitHub</a>}
           {p.actions?.map((a) => (
-            <a key={a.href} className={a.primary ? "btn btn-primary" : "btn btn-ghost"} href={a.href}>{a.label}</a>
+            <a key={a.href} className={a.primary ? "btn btn-primary" : "btn btn-ghost"} href={a.href} {...(a.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{a.label}</a>
           ))}
         </div>
       </header>
