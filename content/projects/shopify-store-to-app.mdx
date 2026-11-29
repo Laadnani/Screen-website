@@ -1,0 +1,165 @@
+---
+title: Turn your Shopify store into an app
+tagline: "Your catalog, prices, discounts and checkout in your own iOS and Android app, kept in sync with Shopify. A working app is running at the bottom of this page: try it."
+tracks: [flutter]
+status: MVP
+year: "2026"
+role: Solo developer
+platforms: iOS · Android · Web demo
+languages: EN
+stack: [Flutter, Dart, Shopify Storefront API, Customer Account API, Checkout Kit, Provider, go_router, flutter_secure_storage]
+cardTags: [Flutter, Shopify, E-commerce]
+actions:
+  - label: Try the live demo
+    href: "#try"
+    primary: true
+  - label: Talk about your store on Upwork
+    href: https://www.upwork.com/freelancers/~010401ae76944e352c
+pitch:
+  title: Why Shopify stores add an app
+  intro: Your website brings new customers in. An app keeps the ones you already have coming back. It sits on their phone, it can message them, and buying again takes a few taps.
+  points:
+    - title: Your store on their home screen
+      text: Customers who install your app come back with one tap, not through a search or an ad. Every visit from the icon is a visit you didn't pay for.
+    - title: Push notifications, free to send
+      stat: about 1 in 2
+      text: "Tell customers about new arrivals, sales, back-in-stock sizes and their order's progress on their lock screen. In Airship's 2025 benchmarks, the median retail app had 43.5% of iPhone users and about 50% of Android users opted in."
+      source:
+        label: Airship 2025 benchmarks, via MobiLoud
+        url: https://www.mobiloud.com/blog/push-notification-statistics
+    - title: More shoppers who buy
+      stat: 18% vs 4%
+      text: Shoppers stay signed in, with their cart, sizes and addresses saved. Criteo found retail apps converting 18% of product-page viewers into buyers, against 4% on mobile websites (2017 data).
+      source:
+        label: Criteo
+        url: https://criteo.com/blog/retail-travel-apps-higher-conversions-mobile
+    - title: Recover the sales your mobile site loses
+      stat: 2% vs 3.4%
+      text: Phones bring most of the traffic but convert worst. Contentsquare's 2026 figures put mobile site conversion at 2%, against 3.4% on desktop. An app gives your phone shoppers a faster way to buy.
+      source:
+        label: Shopify, citing Contentsquare
+        url: https://www.shopify.com/in/blog/mobile-vs-desktop-conversion-rates
+    - title: A new place to be found
+      text: Your listings on the App Store and Google Play put your brand in front of people searching there, with your own screenshots, ratings and reviews.
+    - title: A reason to stay loyal
+      text: App-only discounts, early access to new drops and a loyalty card in their pocket give your best customers a reason to keep the app and order again.
+  note: Figures are industry averages from the linked sources, not a promise for every store. What an app adds depends mostly on how many of your customers install it, so launch plans include promoting it on your website, in order emails and with an app-only offer.
+features:
+  title: What your app can include
+  intro: Everything marked "In the demo" works in the live app at the bottom of the page. Add-ons are connected when your store goes live.
+  items:
+    - title: Home and promotions
+      text: Announcement bar, sale banners, new arrivals and category tiles, all managed from your Shopify admin.
+    - title: Search that forgives typos
+      text: Suggestions while typing, results even for misspellings, and related searches.
+    - title: Collections with filters
+      text: Filter by size, colour, price and type, with counts, and sort by price or newest.
+    - title: Product pages that sell
+      text: Photo zoom, colour swatches, size picker with low-stock warnings, size guide and "notify me" for sold-out sizes.
+    - title: Cart and Shopify checkout
+      text: Discount codes, add-on suggestions and Shopify's own secure checkout, with the payment methods you already offer.
+    - title: Accounts, orders and tracking
+      text: The same customer accounts as your website, with order history, a delivery timeline, saved addresses and favourites.
+    - title: Push notifications
+      addOn: true
+      text: Order shipped and delivered updates sent automatically from Shopify, back-in-stock alerts, and campaigns for new arrivals and sales. Customers choose their topics in the app's settings.
+    - title: Loyalty and app-only offers
+      addOn: true
+      text: Points and rewards from your loyalty provider, plus discounts reserved for app users. The demo shows a loyalty card for signed-in members.
+    - title: Reviews, chat and returns
+      addOn: true
+      text: The review, live chat and returns services you already use on your website, connected one by one.
+featured: true
+order: 0
+placeholder: shop
+cover: /images/shopify-store-to-app/00-cover.webp
+coverLabel: "Home · Product · Cart"
+screenshots:
+  - src: /images/shopify-store-to-app/01-home.webp
+    caption: Home with the Black Friday banner, and the collections list
+  - src: /images/shopify-store-to-app/02-browse-search.webp
+    caption: A collection with filters, and search that still finds "bootz"
+  - src: /images/shopify-store-to-app/03-product-cart.webp
+    caption: Product page with sizes, and the cart with order suggestions
+scope: 18 screens (home, search, collections, product, cart, checkout, orders, favourites, account and settings) on a mock Shopify back end with 28 products.
+demo:
+  src: /demos/shoe-store/?embed=1
+  fullScreen: /projects/shopify-store-to-app/demo/
+  ready: true
+  disclaimer: "This is a demo app, not a Steve Madden app. It runs on a mock copy of products listed on their public online store, to show how a Shopify store can become a mobile app. It is not linked to, endorsed by or affiliated with Steve Madden in any way. No real orders or payments are made."
+  tips:
+    - "Search \"bootz\": spelling slips still find boots."
+    - Open a boot, pick a size and add it to the cart.
+    - Use code FRIDAY in the cart for 30% off eligible items.
+    - Check out with card 4242 4242 4242 4242 (a card ending 0002 is declined).
+    - Sign in to see past orders, tracking and the loyalty card.
+  accounts:
+    - label: Loyalty member with past orders
+      email: sarah.member@example.com
+      password: Member123!
+    - label: Regular customer
+      email: omar.shopper@example.com
+      password: Shopper123!
+stepsTitle: How it works, from your store to the app stores
+steps:
+  - title: Connect your store
+    text: You install Shopify's free Headless channel and share the app's access with me. Nothing in your store changes, and you keep managing products, prices, stock and orders in Shopify as you do today.
+    inDemo: "a mock copy of the store runs in the app itself, so every screen could be built before connecting a live store."
+  - title: Match your brand
+    text: Your colours, fonts and logo are taken from your current website, so the app looks like your store from the first screen.
+    inDemo: the colours and type follow the original store's website theme, with its name and logo removed.
+  - title: Map your catalog
+    text: Your menu becomes the app's categories, and your collections, filters, search, discount codes and promotions carry over.
+    inDemo: 28 products in 13 collections, with size, colour and price filters, and a 30% code (FRIDAY).
+  - title: Build and test every screen
+    text: Home, search, product pages, cart, checkout, orders and account are built and tested against a copy of your catalog, so your live store is never at risk.
+    inDemo: that's this stage. Every screen in the live demo below is built and working.
+  - title: Review it on your phone
+    text: You try the app on your own phone before release, through TestFlight on iPhone and internal testing on Android, and ask for changes.
+    inDemo: the live demo below is the same app, running in your browser.
+  - title: Go live with your store
+    text: The copy is swapped for your live Shopify data, checkout runs on Shopify's own secure checkout inside the app, and services such as reviews and loyalty are connected, and push notifications are set up with your Apple and Google keys.
+  - title: Publish to the App Store and Google Play
+    text: I prepare the builds, store listings and screenshots and submit them under your own Apple and Google developer accounts, so the apps belong to you.
+  - title: Grow after launch
+    text: You send push campaigns for new arrivals and sales, order updates go out on their own, and the app gets updates and new features as your store grows.
+faq:
+  - q: Do I need to change anything in my Shopify store?
+    a: No. You install Shopify's free Headless channel, which gives the app access to your catalog and lets you choose which products appear in it. Products, prices, discounts and orders stay managed in your Shopify admin.
+  - q: Do products, prices and stock update in the app automatically?
+    a: Yes. The app reads them live from Shopify, so a price change or a sold-out size shows in the app as soon as it does on your website. There is no second catalog to keep up to date.
+  - q: Where do payments happen? Is checkout secure?
+    a: Checkout is Shopify's own checkout, opened inside the app with Shopify Checkout Kit. Shopify processes the payment, applies taxes and creates the order, with the payment methods you already offer. Card details never pass through the app.
+  - q: Can customers use the same account as on my website?
+    a: Yes. The app uses Shopify customer accounts, so customers sign in with the same email and see the same orders and addresses as on your website.
+  - q: Do I need a particular Shopify plan?
+    a: The app works with the regular Shopify plans that include the Headless channel. At the time of writing the Headless channel isn't offered on the Starter plan. Checkout works for every merchant; customising the checkout's look beyond Shopify's standard branding needs Shopify Plus.
+  - q: Will my other apps (reviews, loyalty, search, wishlist) work in the app?
+    a: Anything that runs in Shopify's checkout keeps working on its own. Apps that show things on your website pages, such as reviews, loyalty points or a wishlist, are connected one by one through their own APIs.
+  - q: Can I send push notifications?
+    a: Yes, as an add-on. Customers opt in and choose what they want to hear about (new arrivals, sales, back-in-stock sizes, order updates). Order updates are sent automatically when Shopify marks an order shipped or delivered, and you can send campaigns to everyone or to a group, such as customers who favourited a product. Notifications go through Firebase Cloud Messaging, which Google doesn't charge for, and need a push key from your Apple developer account.
+  - q: Will an app increase my sales?
+    a: An app works best for customers who already buy from you, because it makes coming back and ordering again easier. How much it adds depends mostly on how many of them install it. That's why launch includes promoting the app on your website, in order emails and with an app-only offer.
+  - q: Whose accounts are the apps published under, and what do Apple and Google charge?
+    a: Your own, so you own the listings and the customer relationship. Apple charges 99 USD per year for its developer program and Google Play charges a one-time 25 USD registration fee.
+  - q: Is the demo on this page connected to a real store?
+    a: No. It runs on a mock copy of products from a public online store, with no real orders or payments, and it isn't affiliated with that brand. The demo starts fresh each time you open it.
+---
+
+## Who this is for
+
+You run a Shopify store, your website works, and you want your customers to have your brand on their phone. This app is your store, with the same products, prices, discounts, customer accounts and checkout. You keep running everything from Shopify as you do today.
+
+The live demo at the bottom of the page runs on a mock copy of a real fashion store's public catalog, so every screen shows real products, sizes and prices. Your app would use your own catalog, logo, colours and fonts.
+
+<Gallery />
+
+## Under the hood
+
+For readers who want the technical side:
+
+- **Built with Flutter**, so one codebase gives a native app on both iPhone and Android.
+- **Connected to Shopify's own APIs**: the Storefront API for products, carts and promotions, and the Customer Account API for sign-in and orders. Checkout opens Shopify's checkout inside the app with Checkout Kit.
+- **Built and tested on a copy of the store.** Every screen talks to a single `ShopifyApi` interface. A mock version runs the whole store in memory (stock, carts, discounts, delivery, orders), so the app is finished and tested before it touches your live store. Going live means swapping in one class.
+- **Secure by default**: the cart ID is kept in the phone's secure storage, and sign-in and payment stay on Shopify's own pages.
+- **Ready for add-ons**: each part of the code lists the outside services it can connect to (reviews, returns, loyalty, live chat, push notifications) and what each one needs from you.
