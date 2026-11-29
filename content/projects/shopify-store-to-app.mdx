@@ -1,0 +1,64 @@
+---
+title: Shopify store to app
+tagline: A full mobile shopping app for an existing Shopify store, from the home page to checkout, built in Flutter and running live on this page.
+tracks: [flutter]
+status: MVP
+year: "2026"
+role: Solo developer
+platforms: iOS · Android · Web demo
+languages: EN
+stack: [Flutter, Dart, Shopify Storefront API, Customer Account API, Checkout Kit, Provider, go_router, flutter_secure_storage]
+cardTags: [Flutter, Shopify, E-commerce]
+featured: true
+order: 0
+placeholder: shop
+scope: 18 screens (home, search, collections, product, cart, checkout, orders, favourites, account and settings) on a mock Shopify back end with 28 products.
+demo:
+  src: /demos/shoe-store/?embed=1
+  fullScreen: /demos/shoe-store/
+  ready: false
+  disclaimer: "This is a demo app, not a Steve Madden app. It runs on a mock copy of products listed on their public online store, to show how a Shopify store can become a mobile app. It is not linked to, endorsed by or affiliated with Steve Madden in any way. No real orders or payments are made."
+  tips:
+    - "Search \"bootz\": spelling slips still find boots."
+    - Open a boot, pick a size and add it to the cart.
+    - Use code FRIDAY in the cart for 30% off eligible items.
+    - Check out with card 4242 4242 4242 4242 (a card ending 0002 is declined).
+    - Sign in to see past orders, tracking and the loyalty card.
+  accounts:
+    - label: Loyalty member with past orders
+      email: sarah.member@example.com
+      password: Member123!
+    - label: Regular customer
+      email: omar.shopper@example.com
+      password: Shopper123!
+---
+
+## The idea
+
+Many Shopify brands have a strong website but no app. This project turns a Shopify store into a native iOS and Android app with the same catalog, prices, promotions and checkout, so the brand doesn't have to run a second store.
+
+The demo above runs on a mock copy of a real fashion store's public catalog, so every screen shows real products, sizes and prices.
+
+## What I built
+
+- **Home**: announcement bar, promo banner, product rows and category tiles from the store's own menu.
+- **Search**: suggestions while typing, spelling-tolerant results, and filter and sort with counts (size, colour, calf width, category, price), as on the website.
+- **Collections**: the same filters and sorts, infinite scroll and promo tiles inside the grid.
+- **Product page**: photo gallery with zoom, colour swatches and width options that switch to sister products, size picker with stock warnings, size guide and "notify me" for sold-out sizes.
+- **Cart and checkout**: item tiles with quantity and undo, discount codes, a 10-item order limit, add-on suggestions and Shopify's hosted checkout.
+- **Account**: sign-in (Shopify's passwordless sign-in in production), profile, address book, order history with a delivery timeline, favourites, loyalty card, notification settings and account deletion.
+
+## How it's built
+
+- **One interface for Shopify.** Every screen talks to a single `ShopifyApi` interface that mirrors the Storefront and Customer Account APIs. A mock implementation runs the whole store in memory (inventory, carts, discounts, delivery, orders), so the app can be built and tested before the client's API keys exist. Going live means swapping in one class.
+- **Controllers per screen** with Provider, and **go_router** routes for every page, including deep links to products, collections and orders.
+- **Secure by default**: the cart ID lives in secure storage on phones, and sign-in and checkout stay on Shopify's own pages.
+- **Production notes in the code**: each controller lists the features that need an outside service (reviews, returns, loyalty, live chat) and what each one needs from the client.
+
+<Gallery />
+
+## Next steps
+
+- Connect the client's Shopify store and their search, reviews and loyalty providers.
+- Push notifications for order updates and back-in-stock alerts.
+- App Store and Google Play release.

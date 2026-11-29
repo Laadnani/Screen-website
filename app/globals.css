@@ -149,3 +149,27 @@ img{max-width:100%}
 .card-link{color:inherit;text-decoration:none}
 .about{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;max-width:68ch}
 .about p{color:var(--muted);margin:0}
+/* Shop placeholder (product grid in a phone) */
+.shop{width:80%;display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.shop .shop-bar{grid-column:1/-1;height:8px;border-radius:2px;background:var(--ink)}
+.shop .shop-hero{grid-column:1/-1;height:34px;border-radius:3px;background:var(--flutter-soft)}
+.shop i{aspect-ratio:3/4;border-radius:3px;background:var(--chip);display:flex;align-items:flex-end;padding:4px}
+.shop i span{height:5px;width:70%;border-radius:2px;background:var(--muted);opacity:.5}
+
+/* Live app demo in a phone frame */
+.demo{margin-block:28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:start}
+@media (max-width:900px){.demo{grid-template-columns:1fr}}
+.device{width:390px;height:780px;max-width:100%;border:12px solid var(--ink);border-radius:46px;background:var(--surface);overflow:hidden;position:relative;box-shadow:var(--shadow);justify-self:center}
+.device iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+.device .poster{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:18px;padding:28px;text-align:center;background:var(--chip)}
+.device .poster p{margin:0;color:var(--muted);font-size:14px;max-width:26ch}
+.device .poster .phone{transform:none;width:120px}
+.demo-info{display:grid;gap:14px}
+.demo-info .box p{margin:0;color:var(--muted);font-size:14px}
+.demo-info ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
+.demo-info li+li{margin-top:6px}
+.demo-info code{font:500 12.5px var(--mono);color:var(--ink);background:var(--chip);padding:1px 5px;border-radius:4px}
+.disclaimer{border-color:var(--saas);background:var(--saas-soft)}
+.disclaimer p{color:var(--ink)!important}
+.demo-mobile{display:none}
+@media (max-width:700px){.device{display:none}.demo-mobile{display:grid;gap:12px;justify-items:start}}

@@ -24,10 +24,27 @@ export type ProjectMeta = {
   cover?: string;
   coverLabel?: string;
   /** Drawn stand-in used until real screenshots exist. */
-  placeholder?: "crossword" | "wave" | "word";
+  placeholder?: "crossword" | "wave" | "word" | "shop";
   screenshots?: Screenshot[];
   links?: { live?: string; repo?: string; appStore?: string; playStore?: string };
   scope?: string;
+  /** A live, interactive build shown in a phone frame instead of the cover. */
+  demo?: Demo;
+};
+
+export type DemoAccount = { label: string; email: string; password?: string };
+
+export type Demo = {
+  /** Address loaded in the phone frame, e.g. /demos/shoe-store/?embed=1 */
+  src: string;
+  /** Opened full screen (and on phones), e.g. /demos/shoe-store/ */
+  fullScreen: string;
+  /** False until the demo build has been added under public/. */
+  ready: boolean;
+  /** Shown under the demo: what the demo is and is not. */
+  disclaimer?: string;
+  accounts?: DemoAccount[];
+  tips?: string[];
 };
 
 export type Project = ProjectMeta & { body: string };
