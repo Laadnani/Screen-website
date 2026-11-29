@@ -10,6 +10,8 @@ import { Placeholder } from "@/components/Placeholder";
 import { AppDemo } from "@/components/AppDemo";
 import { Stepper } from "@/components/Stepper";
 import { Faq } from "@/components/Faq";
+import { Pitch } from "@/components/Pitch";
+import { Features } from "@/components/Features";
 import { Todo, markTodos } from "@/components/Todo";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -56,6 +58,9 @@ export default async function ProjectPage({ params }: Params) {
           {p.links?.appStore && <a className="btn btn-ghost" href={p.links.appStore}>App Store</a>}
           {p.links?.playStore && <a className="btn btn-ghost" href={p.links.playStore}>Google Play</a>}
           {p.links?.repo && <a className={p.links?.live ? "btn btn-ghost" : "btn btn-primary"} href={p.links.repo}>View code on GitHub</a>}
+          {p.actions?.map((a) => (
+            <a key={a.href} className={a.primary ? "btn btn-primary" : "btn btn-ghost"} href={a.href}>{a.label}</a>
+          ))}
         </div>
       </header>
 
@@ -71,6 +76,10 @@ export default async function ProjectPage({ params }: Params) {
         </div>
       )}
 
+      {p.pitch && <Pitch pitch={p.pitch} />}
+      {p.features && <Features features={p.features} />}
+
+      {p.steps?.length && p.stepsTitle ? <h2 className="steps-title">{p.stepsTitle}</h2> : null}
       {p.steps?.length ? (
         <div className="p-steps">
           <Stepper steps={p.steps} />
@@ -143,7 +152,7 @@ export default async function ProjectPage({ params }: Params) {
       )}
 
       {p.demo && (
-        <section className="try" aria-labelledby="try-title">
+        <section className="try" id="try" aria-labelledby="try-title">
           <h2 id="try-title">Try the app</h2>
           <AppDemo demo={p.demo} title={p.title} />
         </section>
