@@ -7,6 +7,7 @@ import { TrackBadges } from "@/components/Badges";
 import { Gallery } from "@/components/Gallery";
 import { TenantDiagram } from "@/components/TenantDiagram";
 import { Placeholder } from "@/components/Placeholder";
+import { AppDemo } from "@/components/AppDemo";
 import { Todo, markTodos } from "@/components/Todo";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -56,7 +57,9 @@ export default async function ProjectPage({ params }: Params) {
         </div>
       </header>
 
-      {p.cover ? (
+      {p.demo ? (
+        <AppDemo demo={p.demo} title={p.title} />
+      ) : p.cover ? (
         <div className="cover">
           <div className="bar"><i /><i /><i /><span>{p.coverLabel}</span></div>
           <img src={p.cover} alt={`${p.title}: ${p.coverLabel ?? "main screen"}`} />

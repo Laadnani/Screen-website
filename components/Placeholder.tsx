@@ -1,7 +1,21 @@
 const GRID = "MAGIC#.#.#.R..#.#O#.....S.##.#.S...#.#.".split("");
 
 /** Drawn stand-ins shown until a project has real screenshots. */
-export function Placeholder({ kind }: { kind: "crossword" | "wave" | "word" }) {
+export function Placeholder({ kind }: { kind: "crossword" | "wave" | "word" | "shop" }) {
+  if (kind === "shop")
+    return (
+      <div className="phone">
+        <div className="shop" aria-hidden="true">
+          <b className="shop-bar" />
+          <b className="shop-hero" />
+          {[0, 1, 2, 3].map((i) => (
+            <i key={i}>
+              <span />
+            </i>
+          ))}
+        </div>
+      </div>
+    );
   if (kind === "word")
     return (
       <div className="ww" aria-hidden="true">
