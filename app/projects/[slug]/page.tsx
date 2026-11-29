@@ -8,6 +8,8 @@ import { Gallery } from "@/components/Gallery";
 import { TenantDiagram } from "@/components/TenantDiagram";
 import { Placeholder } from "@/components/Placeholder";
 import { AppDemo } from "@/components/AppDemo";
+import { Stepper } from "@/components/Stepper";
+import { Faq } from "@/components/Faq";
 import { Todo, markTodos } from "@/components/Todo";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -57,9 +59,7 @@ export default async function ProjectPage({ params }: Params) {
         </div>
       </header>
 
-      {p.demo ? (
-        <AppDemo demo={p.demo} title={p.title} />
-      ) : p.cover ? (
+      {p.cover ? (
         <div className="cover">
           <div className="bar"><i /><i /><i /><span>{p.coverLabel}</span></div>
           <img src={p.cover} alt={`${p.title}: ${p.coverLabel ?? "main screen"}`} />
@@ -71,31 +71,85 @@ export default async function ProjectPage({ params }: Params) {
         </div>
       )}
 
-      <div className="p-grid">
-        <article className="prose">
-          <MDXRemote
-            source={markTodos(p.body)}
-            components={{
-              Gallery: () => <Gallery shots={p.screenshots ?? []} />,
-              TenantDiagram,
-            }}
-          />
-        </article>
-        <aside className="side">
-          <div className="box">
-            <h4>Stack</h4>
-            <div className="tags row" style={{ gap: 6 }}>
-              {p.stack.map((t) => <span key={t} className="tag">{t}</span>)}
+      {p.steps?.length ? (
+        <div className="p-steps">
+          <Stepper steps={p.steps} />
+          <div className="p-steps-body">
+            <section className="steps-list" aria-label="Step by step">
+              {p.steps.map((st, i) => (
+                <section key={st.title} id={`step-${i + 1}`} className="step-card">
+                  <span className="st-num">Step {i + 1}</span>
+                  <h2>{st.title}</h2>
+                  <p>{st.text}</p>
+                  {st.inDemo && (
+                    <p className="in-demo">
+                      <strong>In this demo:</strong> {st.inDemo}
+                    </p>
+                  )}
+                </section>
+              ))}
+            </section>
+            <article className="prose">
+              <MDXRemote
+                source={markTodos(p.body)}
+                components={{
+                  Gallery: () => <Gallery shots={p.screenshots ?? []} />,
+                  TenantDiagram,
+                }}
+              />
+            </article>
+            <div className="side-inline">
+              <div className="box">
+                <h4>Stack</h4>
+                <div className="tags row" style={{ gap: 6 }}>
+                  {p.stack.map((t) => <span key={t} className="tag">{t}</span>)}
+                </div>
+              </div>
+              {p.scope && (
+                <div className="box">
+                  <h4>Scope</h4>
+                  <p style={{ margin: 0, color: "var(--muted)", fontSize: 14 }}>{p.scope}</p>
+                </div>
+              )}
             </div>
           </div>
-          {p.scope && (
+        </div>
+      ) : (
+        <div className="p-grid">
+          <article className="prose">
+            <MDXRemote
+              source={markTodos(p.body)}
+              components={{
+                Gallery: () => <Gallery shots={p.screenshots ?? []} />,
+                TenantDiagram,
+              }}
+            />
+          </article>
+          <aside className="side">
             <div className="box">
-              <h4>Scope</h4>
-              <p style={{ margin: 0, color: "var(--muted)", fontSize: 14 }}>{p.scope}</p>
+              <h4>Stack</h4>
+              <div className="tags row" style={{ gap: 6 }}>
+                {p.stack.map((t) => <span key={t} className="tag">{t}</span>)}
+              </div>
             </div>
-          )}
-        </aside>
-      </div>
+            {p.scope && (
+              <div className="box">
+                <h4>Scope</h4>
+                <p style={{ margin: 0, color: "var(--muted)", fontSize: 14 }}>{p.scope}</p>
+              </div>
+            )}
+          </aside>
+        </div>
+      )}
+
+      {p.demo && (
+        <section className="try" aria-labelledby="try-title">
+          <h2 id="try-title">Try the app</h2>
+          <AppDemo demo={p.demo} title={p.title} />
+        </section>
+      )}
+
+      {p.faq?.length ? <Faq items={p.faq} /> : null}
 
       <div className="next">
         <Link className="back" style={{ margin: 0 }} href="/#projects">← All projects</Link>

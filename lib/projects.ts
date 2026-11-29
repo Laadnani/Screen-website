@@ -30,7 +30,21 @@ export type ProjectMeta = {
   scope?: string;
   /** A live, interactive build shown in a phone frame instead of the cover. */
   demo?: Demo;
+  /** A client's path, shown as a sticky stepper beside the case study. */
+  steps?: Step[];
+  /** Questions and answers at the bottom of the page. */
+  faq?: Faq[];
 };
+
+export type Step = {
+  title: string;
+  /** One or two sentences: what happens and what the client gets. */
+  text: string;
+  /** What this demo shows for the step. */
+  inDemo?: string;
+};
+
+export type Faq = { q: string; a: string };
 
 export type DemoAccount = { label: string; email: string; password?: string };
 
