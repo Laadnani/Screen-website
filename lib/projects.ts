@@ -77,7 +77,7 @@ export type DemoAccount = { label: string; email: string; password?: string };
 export type Demo = {
   /** Address loaded in the phone frame, e.g. /demos/shoe-store/?embed=1 */
   src: string;
-  /** Opened full screen (and on phones), e.g. /demos/shoe-store/ */
+  /** Full-page demo on this site, e.g. /projects/<slug>/demo/ (phones open `src` directly) */
   fullScreen: string;
   /** False until the demo build has been added under public/. */
   ready: boolean;

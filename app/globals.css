@@ -242,3 +242,11 @@ img{max-width:100%}
 .tag-add{color:var(--saas);background:var(--saas-soft)}
 .steps-title{font-size:28px;margin-top:56px}
 .steps-title + .p-steps .stepper,.steps-title + .p-steps .steps-list{margin-top:20px}
+.not-found{min-height:60vh;align-content:center}
+/* Screens with a transparent background sit on the theme's soft teal in light and dark */
+.cover img,.gallery img{background:var(--flutter-soft)}
+.demo-head{padding-bottom:8px}
+/* A phone stays dark in both themes; in dark mode a thin outline keeps it visible */
+.device{border-color:#121826}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .device{border-color:#05070c;box-shadow:0 0 0 1px var(--line),var(--shadow)}}
+:root[data-theme="dark"] .device{border-color:#05070c;box-shadow:0 0 0 1px var(--line),var(--shadow)}
