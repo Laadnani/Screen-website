@@ -38,10 +38,8 @@ export function Stepper({ steps }: { steps: Step[] }) {
   }, [steps]);
 
   return (
-    <nav className="stepper" aria-label="From Shopify store to app, step by step">
-      <div className="stepper-mark" aria-hidden="true">
-        <span />
-      </div>
+    <div className="stepper" role="navigation" aria-label="From Shopify store to app, step by step">
+      <h4 className="stepper-label">Store to app</h4>
       <ol>
         {steps.map((s, i) => {
           const state = i < current ? "done" : i === current ? "current" : "todo";
@@ -73,6 +71,6 @@ export function Stepper({ steps }: { steps: Step[] }) {
           <strong>Contact me</strong>
         </span>
       </a>
-    </nav>
+    </div>
   );
 }
