@@ -215,3 +215,38 @@ img{max-width:100%}
 .faq summary::after{content:"+";position:absolute;right:0;top:12px;font:400 22px var(--mono);color:var(--flutter)}
 .faq details[open] summary::after{content:"−"}
 .faq details p{margin:0 0 16px;color:var(--muted);max-width:70ch}
+
+/* Store-owner pitch and feature list */
+.pitch,.features{margin-top:48px}
+.pitch h2,.features h2{font-size:28px}
+.pitch-intro{color:var(--muted);font-size:17px;max-width:65ch;margin:10px 0 0}
+.pitch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+@media (max-width:900px){.pitch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.pitch-grid{grid-template-columns:1fr}}
+.pitch-card{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:8px}
+.pitch-card h3{font-size:18px}
+.pitch-card p{margin:0;color:var(--muted);font-size:14.5px}
+.pitch-stat{font:800 30px/1.1 var(--display);color:var(--flutter);letter-spacing:-.01em}
+.pitch-source{margin-top:auto;padding-top:6px;font:500 11.5px var(--mono);color:var(--muted);text-decoration:none}
+.pitch-source:hover{color:var(--ink);text-decoration:underline}
+.pitch-note{margin:14px 0 0;font-size:13px;color:var(--muted);max-width:80ch}
+.feature-grid{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.feature-grid{grid-template-columns:1fr}}
+.feature{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:16px 18px;display:grid;gap:6px;align-content:start}
+.feature h3{font-size:16px}
+.feature p{margin:0;color:var(--muted);font-size:14px}
+.feature.add-on{border-style:dashed}
+.feature-tag{justify-self:start;font:500 11px var(--mono);padding:4px 8px;border-radius:999px}
+.tag-demo{color:var(--flutter);background:var(--flutter-soft)}
+.tag-add{color:var(--saas);background:var(--saas-soft)}
+.steps-title{font-size:28px;margin-top:56px}
+.steps-title + .p-steps .stepper,.steps-title + .p-steps .steps-list{margin-top:20px}
+.not-found{min-height:60vh;align-content:center}
+/* Screens with a transparent background sit on the theme's soft teal in light and dark */
+.cover img,.gallery img{background:var(--flutter-soft)}
+.demo-head{padding-bottom:8px}
+/* A phone stays dark in both themes; in dark mode a thin outline keeps it visible */
+.device{border-color:#121826}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .device{border-color:#05070c;box-shadow:0 0 0 1px var(--line),var(--shadow)}}
+:root[data-theme="dark"] .device{border-color:#05070c;box-shadow:0 0 0 1px var(--line),var(--shadow)}

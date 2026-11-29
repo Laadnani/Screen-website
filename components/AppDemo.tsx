@@ -9,8 +9,20 @@ import { Placeholder } from "./Placeholder";
  * public/demos/) loads only when the visitor asks for it, because it is a few
  * MB. On phones the frame is hidden and a button opens the demo full screen.
  */
-export function AppDemo({ demo, title }: { demo: Demo; title: string }) {
-  const [started, setStarted] = useState(false);
+export function AppDemo({
+  demo,
+  title,
+  autoStart = false,
+  showFullScreen = true,
+}: {
+  demo: Demo;
+  title: string;
+  /** Load the app straight away (on the dedicated demo page). */
+  autoStart?: boolean;
+  /** Show the "Open full screen" link (hidden on the full-screen page itself). */
+  showFullScreen?: boolean;
+}) {
+  const [started, setStarted] = useState(autoStart);
 
   return (
     <section className="demo" aria-label={`${title} live demo`}>
@@ -42,7 +54,7 @@ export function AppDemo({ demo, title }: { demo: Demo; title: string }) {
       <div className="demo-info">
         <div className="demo-mobile">
           {demo.ready ? (
-            <a className="btn btn-primary" href={demo.fullScreen}>
+            <a className="btn btn-primary" href={demo.src}>
               Open the live demo
             </a>
           ) : (
@@ -87,16 +99,18 @@ export function AppDemo({ demo, title }: { demo: Demo; title: string }) {
           </div>
         )}
 
-        {demo.ready && (
+        {demo.ready && (showFullScreen || !autoStart) && (
           <div className="row">
-            {started && (
+            {started && !autoStart && (
               <button type="button" className="btn btn-ghost" onClick={() => setStarted(false)}>
                 Close the demo
               </button>
             )}
-            <a className="btn btn-ghost" href={demo.fullScreen} target="_blank" rel="noopener">
-              Open full screen ↗
-            </a>
+            {showFullScreen && (
+              <a className="btn btn-ghost" href={demo.fullScreen}>
+                Open full screen ↗
+              </a>
+            )}
           </div>
         )}
       </div>

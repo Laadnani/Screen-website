@@ -16,7 +16,7 @@ export default function Home() {
         <p>{site.intro}</p>
         <div className="row">
           <Link className="btn btn-primary" href="/#projects">See projects</Link>
-          <Link className="btn btn-ghost" href="/#contact">Contact me</Link>
+          <a className="btn btn-ghost" href={site.upwork} target="_blank" rel="noopener noreferrer">Contact me on Upwork</a>
         </div>
         <div className="row">
           <span className="badge b-saas">SaaS</span>
@@ -78,9 +78,12 @@ export default function Home() {
       <section className="contact" id="contact">
         <div>
           <h2>Have a product in mind?</h2>
-          <p>I take on SaaS builds and Flutter apps. Write to me at <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+          <p>I take on SaaS builds and Flutter apps through Upwork, where you can see my profile and reviews and send me a message.</p>
         </div>
-        <a className="btn btn-primary" href={site.github}>See my GitHub</a>
+        <div className="row">
+          <a className="btn btn-primary" href={site.upwork} target="_blank" rel="noopener noreferrer">Hire me on Upwork</a>
+          <a className="btn btn-ghost" href={site.github}>See my GitHub</a>
+        </div>
       </section>
     </>
   );
